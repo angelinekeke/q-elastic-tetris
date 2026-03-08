@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a0a2e">
+  <title>Q弹俄罗斯方块</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 加载屏幕 -->
+  <div id="loading-screen" class="screen active">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <div class="jelly-block jelly-i"></div>
+        <div class="jelly-block jelly-o"></div>
+        <div class="jelly-block jelly-t"></div>
+      </div>
+      <h1 class="game-title">Q弹俄罗斯方块</h1>
+      <div class="loading-bar-container">
+        <div id="loading-bar" class="loading-bar"></div>
+      </div>
+      <p id="loading-text" class="loading-text">加载中...</p>
+    </div>
+  </div>
+
+  <!-- 主菜单 -->
+  <div id="main-menu" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content">
+      <h1 class="game-title">Q弹俄罗斯方块</h1>
+      <p class="game-subtitle">果冻方块的弹跳冒险</p>
+
+      <div class="menu-stats">
+        <div class="stat-item">
+          <span class="stat-icon">🏆</span>
+          <span class="stat-label">最高分</span>
+          <span id="menu-highscore" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">🪙</span>
+          <span class="stat-label">金币</span>
+          <span id="menu-coins" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">当前关卡</span>
+          <span id="menu-level" class="stat-value">1</span>
+        </div>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-start" class="btn btn-primary">开始游戏</button>
+        <button id="btn-select-level" class="btn btn-secondary">选择关卡</button>
+        <button id="btn-settings" class="btn btn-outline">设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 游戏界面 -->
+  <div id="game-screen" class="screen">
+    <!-- 顶部HUD -->
+    <div id="game-hud" class="game-hud">
+      <div class="hud-left">
+        <button id="btn-pause" class="hud-btn">⏸</button>
+        <div class="hud-info">
+          <div class="hud-item">
+            <span class="hud-label">分数</span>
+            <span id="score-display" class="hud-value">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">目标</span>
+            <span id="target-display" class="hud-value">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-item">
+          <span class="hud-label">关卡</span>
+          <span id="level-display" class="hud-value hud-level">1</span>
+        </div>
+        <!-- 关卡进度条 -->
+        <div class="level-progress-bar">
+          <div id="level-progress" class="level-progress-fill"></div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-item">
+          <span class="hud-label">连击</span>
+          <span id="combo-display" class="hud-value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">行数</span>
+          <span id="lines-display" class="hud-value">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 游戏主区域 -->
+    <div id="game-area" class="game-area">
+      <!-- 左侧：触控按钮 -->
+      <div id="touch-controls" class="touch-controls">
+        <button id="touch-hold" class="touch-btn touch-hold">存储</button>
+        <button id="touch-rotate-ccw" class="touch-btn touch-rotate">↺</button>
+        <button id="touch-rotate-cw" class="touch-btn touch-rotate">↻</button>
+        <button id="touch-hard-drop" class="touch-btn touch-hard-drop">⬇⬇</button>
+        <div class="touch-spacer"></div>
+        <button id="touch-left" class="touch-btn touch-move">◀</button>
+        <button id="touch-soft-drop" class="touch-btn touch-soft-drop">▼</button>
+        <button id="touch-right" class="touch-btn touch-move">▶</button>
+      </div>
+
+      <!-- 主Canvas -->
+      <div id="canvas-wrapper" class="canvas-wrapper">
+        <canvas id="game-canvas" width="320" height="640"></canvas>
+        <!-- 连击提示层 -->
+        <div id="combo-overlay" class="combo-overlay"></div>
+      </div>
+
+      <!-- 右侧预览 -->
+      <div id="next-panel" class="side-panel">
+        <div class="panel-title">预览</div>
+        <canvas id="next-canvas" width="100" height="300"></canvas>
+        <div class="panel-title" style="margin-top:8px">存储</div>
+        <canvas id="hold-canvas" width="100" height="100"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 关卡选择 -->
+  <div id="level-select-screen" class="screen">
+    <div class="modal-header">
+      <button class="btn-back" id="btn-back-from-levels">←</button>
+      <h2>选择关卡</h2>
+      <div class="coins-display">
+        <span>🪙</span>
+        <span id="coins-in-levels">0</span>
+      </div>
+    </div>
+    <div id="level-grid" class="level-grid"></div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div id="settings-overlay" class="overlay hidden">
+    <div class="modal settings-modal">
+      <h2 class="modal-title">设置</h2>
+      <div class="settings-list">
+        <div class="setting-item">
+          <span class="setting-label">背景音乐</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="setting-music" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <span class="setting-label">音效</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="setting-sfx" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <span class="setting-label">弹性动画</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="setting-physics" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <span class="setting-label">触控按钮</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="setting-touch" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <span class="setting-label">幽灵方块</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="setting-ghost" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-buttons">
+        <button id="btn-reset-data" class="btn btn-danger">重置数据</button>
+        <button id="btn-close-settings" class="btn btn-primary">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 暂停弹窗 -->
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="modal pause-modal">
+      <h2 class="modal-title">游戏暂停</h2>
+      <div class="modal-buttons">
+        <button id="btn-resume" class="btn btn-primary">继续游戏</button>
+        <button id="btn-restart" class="btn btn-secondary">重新开始</button>
+        <button id="btn-back-to-menu" class="btn btn-outline">返回菜单</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 游戏结束弹窗 -->
+  <div id="gameover-overlay" class="overlay hidden">
+    <div class="modal gameover-modal">
+      <h2 class="modal-title" id="gameover-title">游戏结束</h2>
+      <div class="gameover-stats">
+        <div class="go-stat">
+          <span class="go-stat-label">得分</span>
+          <span id="go-score" class="go-stat-value">0</span>
+        </div>
+        <div class="go-stat">
+          <span class="go-stat-label">消除行数</span>
+          <span id="go-lines" class="go-stat-value">0</span>
+        </div>
+        <div class="go-stat">
+          <span class="go-stat-label">最高连击</span>
+          <span id="go-combo" class="go-stat-value">0</span>
+        </div>
+        <div class="go-stat highlight" id="go-coins-row" style="display:none">
+          <span class="go-stat-label">获得金币</span>
+          <span id="go-coins" class="go-stat-value coins-value">+0 🪙</span>
+        </div>
+      </div>
+      <div class="modal-buttons">
+        <button id="btn-play-again" class="btn btn-primary">再来一局</button>
+        <button id="btn-next-level" class="btn btn-success" style="display:none">下一关</button>
+        <button id="btn-menu-from-over" class="btn btn-outline">返回菜单</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示浮层（消行、连击等） -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JS模块加载 -->
+  <script src="js/StorageManager.js"></script>
+  <script src="js/AudioManager.js"></script>
+  <script src="js/Physics.js"></script>
+  <script src="js/BoardState.js"></script>
+  <script src="js/Renderer.js"></script>
+  <script src="js/InputHandler.js"></script>
+  <script src="js/LevelManager.js"></script>
+  <script src="js/UIManager.js"></script>
+  <script src="js/GameEngine.js"></script>
+</body>
+</html>

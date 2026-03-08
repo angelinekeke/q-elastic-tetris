@@ -1,0 +1,37 @@
+{
+  "board": {
+    "cols": 10,
+    "rows": 20,
+    "cellSize": 32
+  },
+  "canvas": {
+    "width": 320,
+    "height": 640
+  },
+  "touch": {
+    "swipeThreshold": 30,
+    "tapMaxDistance": 10,
+    "doubleTapInterval": 300,
+    "dasDelay": 170,
+    "dasInterval": 50
+  },
+  "das": {
+    "delay": 170,
+    "interval": 50
+  },
+  "preview": {
+    "count": 3
+  },
+  "scoring": {
+    "single": 100,
+    "double": 300,
+    "triple": 500,
+    "tetris": 800,
+    "softDrop": 1,
+    "hardDrop": 2,
+    "tSpin": 400,
+    "combo": 50
+  },
+  "startingLevel": 1,
+  "maxLevel": 20
+}

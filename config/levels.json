@@ -1,0 +1,28 @@
+{
+  "levels": [
+    { "level": 1,  "dropInterval": 1000, "targetScore": 500,   "name": "初学者",   "speedLabel": "★☆☆☆" },
+    { "level": 2,  "dropInterval": 950,  "targetScore": 1000,  "name": "热身",     "speedLabel": "★☆☆☆" },
+    { "level": 3,  "dropInterval": 900,  "targetScore": 1700,  "name": "起步",     "speedLabel": "★☆☆☆" },
+    { "level": 4,  "dropInterval": 850,  "targetScore": 2400,  "name": "进入状态", "speedLabel": "★☆☆☆" },
+    { "level": 5,  "dropInterval": 800,  "targetScore": 3200,  "name": "稳定",     "speedLabel": "★★☆☆" },
+    { "level": 6,  "dropInterval": 730,  "targetScore": 4200,  "name": "加速",     "speedLabel": "★★☆☆" },
+    { "level": 7,  "dropInterval": 660,  "targetScore": 5500,  "name": "节奏感",   "speedLabel": "★★☆☆" },
+    { "level": 8,  "dropInterval": 580,  "targetScore": 7000,  "name": "进阶",     "speedLabel": "★★☆☆" },
+    { "level": 9,  "dropInterval": 520,  "targetScore": 8500,  "name": "熟练",     "speedLabel": "★★★☆" },
+    { "level": 10, "dropInterval": 470,  "targetScore": 10200, "name": "高手",     "speedLabel": "★★★☆" },
+    { "level": 11, "dropInterval": 420,  "targetScore": 12200, "name": "挑战",     "speedLabel": "★★★☆" },
+    { "level": 12, "dropInterval": 380,  "targetScore": 14500, "name": "急速",     "speedLabel": "★★★☆" },
+    { "level": 13, "dropInterval": 345,  "targetScore": 17000, "name": "精准",     "speedLabel": "★★★★" },
+    { "level": 14, "dropInterval": 315,  "targetScore": 19500, "name": "极限",     "speedLabel": "★★★★" },
+    { "level": 15, "dropInterval": 280,  "targetScore": 23000, "name": "大师前",   "speedLabel": "★★★★" },
+    { "level": 16, "dropInterval": 255,  "targetScore": 26500, "name": "大师",     "speedLabel": "★★★★" },
+    { "level": 17, "dropInterval": 230,  "targetScore": 30500, "name": "超越",     "speedLabel": "★★★★" },
+    { "level": 18, "dropInterval": 205,  "targetScore": 35000, "name": "传说",     "speedLabel": "★★★★" },
+    { "level": 19, "dropInterval": 185,  "targetScore": 40000, "name": "神话",     "speedLabel": "★★★★" },
+    { "level": 20, "dropInterval": 165,  "targetScore": 46000, "name": "终极大师", "speedLabel": "★★★★" }
+  ],
+  "coinRewardPerLevel": 100,
+  "bonusMultiplier": {
+    "1": 1, "2": 1, "3": 2, "4": 4
+  }
+}
